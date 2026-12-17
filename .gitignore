@@ -1,0 +1,39 @@
+# Environments and caches (regenerable)
+.venv/
+node_modules/
+dist/
+.wrangler/
+.release/
+__pycache__/
+.pytest_cache/
+.remotion/
+.vercel/
+
+# Secrets never go into a file; these names stay ignored in case a tool creates one
+.env
+.env.*
+.dev.vars
+*.key
+*.pem
+
+# macOS
+.DS_Store
+
+# Local art and motion references; the game renders its own visuals
+/assets/
+
+# Large media and weights: finals go to ~/Projects/Renders/<project>/, training data to the bucket (tigris-storage)
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.aiff
+*.flac
+*.safetensors
+*.ckpt
+*.zip
+*.tar
+*.tar.zst
+*.npy
+*.npz
