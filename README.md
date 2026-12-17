@@ -48,4 +48,8 @@ Run `npm test` to check the game rules and `npm run build` to create the static 
 
 Huge thanks to [Gökay Aydoğan](https://github.com/gokayfem) for [GLSL Studies](https://github.com/gokayfem/glsl-studies). His studies of combed marbling and soap films inspired the swirling pigments and the shifting colours on the paint ribbons.
 
-[Three.js](https://threejs.org/) · [Third-party license notices](public/third-party-licenses.txt)
+## License
+
+The [MIT License](LICENSE) covers the entire game, including the source code, shaders, sound effects, artwork, cover and logo.
+
+[Three.js](https://threejs.org/) is also MIT-licensed. See the [third-party notices](public/third-party-licenses.txt).
