@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#151430">
+  <title>Pip &amp; Pigment · Endless Runner</title>
+  <meta name="description" content="Race through 14 worlds of wet paint with Pip the axolotl. Collect crystals, jump over paint ridges and blast your way to a new best.">
+  <link rel="canonical" href="https://linuskon.github.io/pip-and-pigment/">
+  <meta property="og:title" content="Pip &amp; Pigment">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://linuskon.github.io/pip-and-pigment/">
+  <meta property="og:description" content="How far can you run on wet paint? Take Pip through 14 worlds in this endless browser game.">
+  <meta property="og:image" content="https://linuskon.github.io/pip-and-pigment/cover.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Pip the axolotl wears an iridescent shell and runs along a yellow streak of paint toward a giant swirl.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pip &amp; Pigment">
+  <meta name="twitter:description" content="How far can you run on wet paint? Race through 14 worlds with Pip the axolotl.">
+  <meta name="twitter:image" content="https://linuskon.github.io/pip-and-pigment/cover.jpg">
+  <link rel="icon" href="/favicon.svg">
+  <link rel="stylesheet" href="/src/game.css">
+  <script type="module" src="/src/game.js"></script>
+</head>
+<body data-phase="loading">
+  <main aria-label="Pip &amp; Pigment" inert>
+    <canvas aria-label="Endless run through 14 worlds of paint" aria-describedby="hint"></canvas>
+    <svg class="symbols" aria-hidden="true"><defs>
+      <symbol id="crystal" viewBox="0 0 32 40">
+        <path d="M15 1 29 13 27 26 16 39 3 26 2 14Z" fill="#1b143f" stroke="#1b143f" stroke-width="2"/>
+        <path d="M15 1 29 13 19 18 2 14Z" fill="#e9fff7"/><path d="M2 14 19 18 16 39 3 26Z" fill="#31dffa"/>
+        <path d="M19 18 29 13 27 26 16 39Z" fill="#8b51fc"/><path d="M15 1 19 18 29 13Z" fill="#06fbec"/>
+        <path d="M19 18 3 26 16 39Z" fill="#2379ed"/><path d="M19 18 9 25 16 39Z" fill="#aef8ff"/>
+        <path d="M24 1 25.6 8 32 9 25.6 10.4 24 17 22.5 10.4 16 9 22.5 8Z" fill="white"/>
+      </symbol>
+      <symbol id="cup" viewBox="0 0 24 24"><path d="M7 3h10v6a5 5 0 0 1-10 0ZM7 5H3c0 5 2 7 6 7m8-7h4c0 5-2 7-6 7m-3 2v6m-4 1h8"/></symbol>
+      <symbol id="leap" viewBox="0 0 28 25"><path d="m4 12 10-8 10 8M4 21l10-8 10 8"/></symbol>
+      <symbol id="jet" viewBox="0 0 36 32">
+        <path d="M5 21Q16 8 28 5" stroke="#ff638d"/>
+        <path d="M5 23Q20 14 31 14" stroke="#ffe65e"/>
+        <path d="M6 25Q16 22 28 24" stroke="#43ffe0"/>
+        <circle cx="5" cy="23" r="3.5" fill="white" stroke="none"/>
+      </symbol>
+    </defs></svg>
+    <header>
+      <div id="trail">
+        <span id="metres" aria-label="Distance">0 m</span>
+        <span id="time" aria-label="Run time">0:00.00</span>
+        <span id="gems" aria-label="Crystals"><svg class="gem"><use href="#crystal"/></svg><b>0</b></span>
+      </div>
+      <div id="high" hidden><svg><use href="#cup"/></svg><span id="highLabel">Best</span> <b></b></div>
+    </header>
+    <span id="region">Pigment Peaks</span>
+    <nav class="utilities" aria-label="Game controls">
+      <button id="sound" aria-label="Sound" aria-pressed="true" title="Sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3Z" fill="currentColor"/><path class="on" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="off" d="m16 9 6 6m0-6-6 6"/></svg></button>
+      <button id="restart" aria-label="Restart" title="Restart (R)"><svg viewBox="0 0 24 24"><path d="M4 4v6h6M4.4 9.5A8 8 0 1 1 5.3 17"/></svg></button>
+      <button id="pause" aria-label="Pause" title="Pause (P or Esc)"><svg viewBox="0 0 24 24"><path d="M8.3 5v14M15.7 5v14" stroke-width="4"/></svg></button>
+      <button id="expand" aria-label="Full screen" title="Full screen"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </nav>
+    <div id="cue" hidden></div>
+    <button id="spray" aria-label="Fire paint blaster" title="Fire paint blaster (E)">
+      <svg><use href="#jet"/></svg><span>E</span>
+    </button>
+    <button id="jump" aria-label="Jump"><svg><use href="#leap"/></svg></button>
+    <section class="prompt">
+      <h1><img src="/src/title.svg?inline" alt="Pip &amp; Pigment"></h1>
+      <span id="loading" role="status">Mixing paint…</span>
+      <div id="result" aria-live="polite">
+        <strong id="verdict"></strong>
+        <b id="distance"></b>
+        <div id="tally"><svg class="gem"><use href="#crystal"/></svg><span id="collected"></span><span id="score"></span></div>
+        <div id="blasted" hidden></div>
+        <p id="reason"></p>
+      </div>
+      <button id="play" disabled><span>Start run</span><svg viewBox="0 0 24 24"><path d="M4 12h15M12 5l7 7-7 7"/></svg></button>
+      <button id="menu">Back to menu</button>
+      <div id="places" hidden></div>
+      <p id="hint"><span class="keys"><kbd>←</kbd> <kbd>→</kbd> Steer <kbd>Space</kbd> Jump <kbd>E</kbd> Blast</span><span class="touch">Drag to steer · Tap to jump<br>Press the blaster to fire</span></p>
+    </section>
+    <label id="studio" hidden>Distance <input type="range" min="0" step="0.1" value="0"><output>0 m</output></label>
+    <p role="alert" hidden></p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 500 266" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <path id="p" d="M0 52V2C49-12 43 34 2 30"/>
+    <g id="pip" transform="translate(111 37) scale(1.63)">
+      <use xlink:href="#p"/><path d="M54 20V52M54 -1v.2"/><use xlink:href="#p" x="75"/>
+    </g>
+    <path id="and" d="M369 118Q308 86 320 65C335 45 363 68 333 83C277 109 343 148 366 86"/>
+    <g id="paint" transform="translate(46 152) scale(1.19)">
+      <use xlink:href="#p"/><path d="M52 18V52M52 -1v.2M106 5C74-13 58 54 94 53Q116 53 112 27H99M135 50L138 1L160 32L182 1L185 52M235 1L207 2V51L236 52M207 27H230M258 52V1L293 51V0M315 2L354 1M335 3V53"/>
+    </g>
+    <g id="all"><use xlink:href="#pip"/><use xlink:href="#and"/><use xlink:href="#paint"/></g>
+  </defs>
+  <g transform="rotate(-5 250 133) translate(18 0) skewX(-8)">
+    <use xlink:href="#all" y="12" stroke="#201236" stroke-width="37"/>
+    <use xlink:href="#all" y="9" stroke="#ff4784" stroke-width="33"/>
+    <use xlink:href="#all" y="3" stroke="#201236" stroke-width="35"/>
+    <use xlink:href="#all" stroke="#201236" stroke-width="34"/>
+    <use xlink:href="#pip" stroke="#fffae3" stroke-width="19"/>
+    <use xlink:href="#and" stroke="#ff7094" stroke-width="15"/>
+    <use xlink:href="#paint" stroke="#ecff61" stroke-width="19"/>
+    <path d="M70 49Q29 33 46 19Q60 8 70 49M67 68Q23 81 29 63Q34 51 67 68M390 63Q419 12 432 37Q438 54 390 63M403 84Q446 75 439 93Q434 106 403 84" fill="#5af5e2" stroke="#211637" stroke-width="6"/>
+  </g>
+</svg>

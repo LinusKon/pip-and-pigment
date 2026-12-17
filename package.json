@@ -1,0 +1,20 @@
+{
+  "name": "pip-and-pigment",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview --base=/pip-and-pigment/",
+    "check:release": "node scripts/check-release.mjs",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "playwright-core": "1.65.2",
+    "vite": "8.4.3"
+  }
+}
