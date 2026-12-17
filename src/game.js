@@ -2,6 +2,7 @@ import { WebGLRenderer } from 'three'
 import { cycle, regionAt, clamp } from './route.js'
 import { Run, distanceAt, lane, tick, timeLabel } from './race.js'
 import { createSound } from './sound.js'
+import { createMusic } from './music.js'
 import { breaks } from './encounters.js'
 import { makeWorld } from './world.js'
 
@@ -79,7 +80,7 @@ function play(renderer,world,run) {
   const playButton=el('play'), region=el('region'), high=el('high'), clockFace=el('time')
   const crystalCount=el('gems').querySelector('b'), jumpButton=el('jump'), cue=el('cue')
   const sprayButton=el('spray')
-  const metres=el('metres'), audioButton=el('sound'), sound=createSound()
+  const metres=el('metres'), audioButton=el('sound'), sound=createSound(createMusic)
   const soundKey='pip-and-pigment.sound'
   let audible=true
   try { audible=localStorage.getItem(soundKey)!=='off' } catch { /* session only */ }

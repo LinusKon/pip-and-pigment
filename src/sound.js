@@ -4,8 +4,8 @@ const notes = [587.33, 659.25, 783.99, 880, 987.77, 1174.66, 1318.51, 1567.98]
 const floor = .0001
 const voiceLimit = 16
 
-export function createSound() {
-  let ctx, mix, noise, windFilter, slideFilter, windGain, slideGain, bed
+export function createSound(makeMusic) {
+  let ctx, mix, noise, windFilter, slideFilter, windGain, slideGain, bed, music
   let enabled = true, paused = false, running = false, launchPending = false
   let lastS = 0, lastStep, lastJump = 0, lastLand = 0, lastHit
   let nextBed = 0, windLevel = 0, slideLevel = 0
@@ -40,6 +40,7 @@ export function createSound() {
       slideGain.gain.value = 0
       slideFilter.connect(slideGain)
       slideGain.connect(mix)
+      music = makeMusic?.(audio)
       ctx = audio
     } catch {
       audio.close().catch(()=>{})
@@ -79,6 +80,7 @@ export function createSound() {
   }
 
   function clearAudio() {
+    music?.pause()
     stopBed()
     for (const release of voices) release(true)
     nextFoot = nextGem = 0
@@ -290,7 +292,10 @@ export function createSound() {
     if (struck) slam(t)
     if (newHit) impact(t,hit)
     if (landed || stepped && !run.jumpTime && slide<.82) foot(t,step,slide,landed)
-    if (t>=nextBed) ambience(t,run.pace,slide,run.jumpTime>0)
+    if (t>=nextBed) {
+      music?.update()
+      ambience(t,run.pace,slide,run.jumpTime>0)
+    }
   }
 
   return { unlock, toggle, start, pause, jump, fire, gem, end, frame }

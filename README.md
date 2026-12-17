@@ -27,7 +27,7 @@ I built Pip & Pigment with Astra 6.3, Three.js, GLSL and Web Audio. The game loa
 - **Footprints.** Each boot presses a hollow into the road and pushes up a rim of paint. The shader uses the slope of that rim to bend the reflection. Start in [`pressure.js`](src/pressure.js) and [`wake.js`](src/wake.js).
 - **Moving colour.** Neighbouring swirls turn in opposite directions. Even before Pip starts running, you can watch the colours fold into each other. See [`pass.js`](src/pass.js) and [`currents.js`](src/currents.js).
 - **The sprint.** Pip's stride follows distance travelled. The landing pose blends back into the next step instead of restarting the run cycle. See [`gait.js`](src/gait.js) and [`duo.js`](src/duo.js).
-- **Sound.** Oscillators and filtered noise make the crystal notes, wet footfalls and blaster shots. See [`sound.js`](src/sound.js).
+- **Sound.** The crystals share a scale with the electric piano in the 78 BPM lo-fi beat. Web Audio synthesizes the instruments, wet footfalls and blaster shots. The speaker button mutes both music and effects. See [`music.js`](src/music.js) and [`sound.js`](src/sound.js).
 
 ## Run locally
 
@@ -50,6 +50,6 @@ Huge thanks to [Gökay Aydoğan](https://github.com/gokayfem) for [GLSL Studies]
 
 ## License
 
-The [MIT License](LICENSE) covers the entire game, including the source code, shaders, sound effects, artwork, cover and logo.
+The [MIT License](LICENSE) covers the entire game, including the source code, shaders, music, sound effects, artwork, cover and logo.
 
 [Three.js](https://threejs.org/) is also MIT-licensed. See the [third-party notices](public/third-party-licenses.txt).
